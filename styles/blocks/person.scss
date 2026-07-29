@@ -10,6 +10,7 @@
 
   width: 200px;
   height: 231px;
+  background-color: #fff;
 
   &__photo {
     width: 200px;
@@ -58,23 +59,32 @@
   }
 
   &__extra {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     opacity: 0;
     visibility: hidden;
-    transform: translateX(-50%) translateY(6px);
+    transform: translateY(6px);
     pointer-events: none;
 
     font-family: Arial, sans-serif;
     font-weight: 400;
     color: #000;
-    background-color: #fff;
+  }
+
+  &__sport {
+    margin-right: 4px;
+  }
+
+  &__pay::before {
+    content: ", ";
   }
 
   &:hover {
     transform: scale(1.2);
     z-index: 1;
+    background-color: #eeeeee;
+    border-radius: 12px;
 
     & .person__photo-image {
       border-radius: 60px;
@@ -83,7 +93,7 @@
     & .person__extra {
       opacity: 1;
       visibility: visible;
-      transform: translateX(-50%) translateY(0);
+      transform: translateY(0);
       pointer-events: auto;
     }
   }
