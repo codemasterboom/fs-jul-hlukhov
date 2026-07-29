@@ -1,0 +1,90 @@
+.person {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition:
+    transform 1s,
+    border-radius 1s;
+
+  width: 200px;
+  height: 231px;
+
+  &__photo {
+    width: 200px;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+
+    &-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 200px;
+    }
+
+    &-rank {
+      position: absolute;
+      top: 50%;
+      right: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #8b0000;
+      background-color: #fff;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  &__name {
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #2f4f4f;
+  }
+
+  &__extra {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 50%;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(6px);
+    pointer-events: none;
+
+    font-family: Arial, sans-serif;
+    font-weight: 400;
+    color: #000;
+    background-color: #fff;
+  }
+
+  &:hover {
+    transform: scale(1.2);
+    z-index: 1;
+
+    & .person__photo-image {
+      border-radius: 60px;
+    }
+
+    & .person__extra {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+  }
+}

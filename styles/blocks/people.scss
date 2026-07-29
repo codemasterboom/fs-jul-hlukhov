@@ -1,0 +1,12 @@
+.people {
+  display: grid;
+  justify-content: center;
+  gap: 30px;
+  --column-count: 2;
+
+  grid-template-columns: repeat(var(--column-count), 200px);
+
+  @media (min-width: 1000px) {
+    --column-count: 4;
+  }
+}
